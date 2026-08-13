@@ -1,0 +1,7 @@
+读取站点目录与抓取策略，确定host、预算、user_agent、URL清洗规则和权重档位。
+解析两份sitemap中的loc、lastmod与changefreq，并排除host不属于当前站点的来源。
+为各站点选择精确或通配robots规则组，按最长路径和Allow优先规则裁决URL。
+清除追踪参数与hash，保留业务参数，稳定排序查询键值并统一非根路径尾斜杠。
+按site_id与canonical_url归并允许来源，根据得分、日期和来源地址选择代表项。
+依据策略计算得分，在每个站点内排序、截取daily_budget并连续设置rank。
+生成三份CSV与对账摘要，核对阻断、归并、预算和队列之间的数量关系。

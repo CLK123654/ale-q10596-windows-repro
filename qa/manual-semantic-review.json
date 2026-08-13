@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task_key": "id:10596",
+  "result": "PASS",
+  "business_goal_preserved": true,
+  "role": "搜索平台工程师",
+  "consumers": ["爬虫调度器","SEO运营","搜索平台团队"],
+  "actual_inputs": [
+    {"path":"input_data/data/site_catalog.csv","use":"提供站点host、抓取预算、user_agent与文件路径"},
+    {"path":"input_data/rules/crawl_policy.json","use":"提供URL清洗、频率、新鲜度、排序与交付规则"},
+    {"path":"input_data/robots/news.txt与robots/shop.txt","use":"提供逐站抓取许可规则"},
+    {"path":"input_data/sitemaps/news.xml与sitemaps/shop.xml","use":"提供待编排的URL、日期和抓取频率"},
+    {"path":"input_data/starter/build_crawl_plan.mjs与tools/run-task.mjs","use":"提供业务脚本起点和执行入口"}
+  ],
+  "continuous_actions": ["读取站点和策略","解析sitemap并核对host","选择robots规则组并裁决路径","规范URL并归并来源","计算得分并逐站截取预算","生成三份CSV与对账摘要"],
+  "primary_software_necessity": "Node.js同时负责CSV、JSON、robots、XML文本、WHATWG URL、稳定排序和文件写入，覆盖本题完整离线编排链。",
+  "hard_numeric_sources": [
+    {"value":"Node.js20","source":"输入包package.json运行时下限"},
+    {"value":"daily_budget","source":"site_catalog.csv逐站业务配置"},
+    {"value":"frequency_weight与freshness_weight","source":"crawl_policy.json本次抓取策略"},
+    {"value":"五件交付","source":"crawl_policy.json的report_paths与Prompt交付合同"}
+  ],
+  "reference_integrity": "题目只引用随包提供的站点目录、策略、robots、sitemap、starter与入口，没有外部链接、模糊来源或伪引用。",
+  "reasoning_chain": "Prompt从站点和策略导向robots裁决、URL规范化、归并、得分与预算；评分逐项覆盖同一链；五页答案给出对应路径、字段、集合、数值和容差；Reference包含五件交付。",
+  "hallucination": false,
+  "fake_citation": false,
+  "broken_reasoning_chain": false,
+  "answer_leakage_in_prompt_or_score": false,
+  "static_or_online_ai_score_used_as_sole_conclusion": false
+}

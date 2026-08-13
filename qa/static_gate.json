@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "task_key": "id:10596",
+  "result": "PASS",
+  "scanned_sources": 212,
+  "violations": [],
+  "environment_contract": {
+    "valid": true,
+    "first_line": "操作系统： Windows11、macOS或主流64位Linux。"
+  },
+  "rubric_contract": {
+    "valid": true,
+    "total_score": 100,
+    "item_score_sum": 100,
+    "item_count": 8,
+    "gate_count": 2,
+    "items": [
+      {
+        "index": 1,
+        "title": "1. Node.js入口与交付边界",
+        "score": 12,
+        "missing": [],
+        "priority": "Gate项",
+        "level": "L1"
+      },
+      {
+        "index": 2,
+        "title": "2. Sitemap读取与站点边界",
+        "score": 12,
+        "missing": [],
+        "priority": "高权重项",
+        "level": "L3"
+      },
+      {
+        "index": 3,
+        "title": "3. Robots规则选择与路径裁决",
+        "score": 15,
+        "missing": [],
+        "priority": "Gate项",
+        "level": "L6"
+      },
+      {
+        "index": 4,
+        "title": "4. 规范URL处理",
+        "score": 14,
+        "missing": [],
+        "priority": "高权重项",
+        "level": "L4"
+      },
+      {
+        "index": 5,
+        "title": "5. 规范URL归并与代表来源",
+        "score": 13,
+        "missing": [],
+        "priority": "高权重项",
+        "level": "L5"
+      },
+      {
+        "index": 6,
+        "title": "6. 得分排序与逐站预算",
+        "score": 16,
+        "missing": [],
+        "priority": "高权重项",
+        "level": "L6"
+      },
+      {
+        "index": 7,
+        "title": "7. 三份CSV的一致性",
+        "score": 10,
+        "missing": [],
+        "priority": "普通项",
+        "level": "L9"
+      },
+      {
+        "index": 8,
+        "title": "8. 对账摘要与业务闭合",
+        "score": 8,
+        "missing": [],
+        "priority": "普通项",
+        "level": "L9"
+      }
+    ]
+  },
+  "task_spec": {
+    "valid": true,
+    "column_count": 2,
+    "task_asset_id": "node_crawl_budget_canonical_planner",
+    "forbidden_labels": []
+  },
+  "answer_sheets": [
+    "交付物答案清单",
+    "固定字段答案",
+    "固定集合答案",
+    "固定数值答案",
+    "允许变体答案"
+  ],
+  "humanizer_score": 47,
+  "manual_semantic_review": "PASS",
+  "windows_static_portability": "PASS",
+  "actions_triggered": false,
+  "business_entry_run_locally": false,
+  "attachments_sha256": {
+    "输入数据包.zip": "6c72db0bc91717f039e26300e81ebabbf51e3164e3fbb79f926b65ae725e89f7",
+    "reference.zip": "8448de215e526e9e756656229ad95cd972e6eb373e296b608f13f5f7bd4f889f",
+    "关键标准答案.xlsx": "5cf8851c03271b600eeabdfb155ca76a79c576e477522d466951b0f608298f73",
+    "任务规格转化.xlsx": "abf31983306466cf4c877022e45cfdb49ad3eb97cd5d86f03487f0dd6f91c94c"
+  },
+  "online_ai_detector_used_as_conclusion": false
+}

@@ -1,0 +1,97 @@
+总分100分
+
+1. Node.js入口与交付边界
+分值：12分
+标准答案或判定规则：从input_data执行npm run process，入口调用output/src/build_crawl_plan.mjs离线生成三份CSV和对账摘要，输入目录保持不变。
+关键字段或路径：input_data/package.json；input_data/tools/run-task.mjs；output/src/build_crawl_plan.mjs；output/reports
+容差及来源：路径按Prompt核对；CSV允许LF或CRLF，JSON键序与缩进可不同。
+未满足时：入口无法执行、五件交付缺失、依赖外部服务、修改输入，或失败后保留未完成报告。
+可观察证据及定位方式：入口文件、业务脚本、四份报告和输入目录文件内容。
+客观硬性标准：入口、五件交付、离线处理与输入保护全部满足。
+通过阈值：四项全部满足。
+优先级：Gate项
+所属层级：L1任务指令遵循层
+
+2. Sitemap读取与站点边界
+分值：12分
+标准答案或判定规则：逐站读取site_catalog.csv指定的sitemap，解析loc、lastmod与changefreq；每个source_url的host必须等于当前站点目录中的host。
+关键字段或路径：data/site_catalog.csv；sitemaps/news.xml；sitemaps/shop.xml；source_url、lastmod、changefreq
+容差及来源：URL、日期与频率值无容差，来源为站点目录和sitemap；XML实体还原后比较。
+未满足时：漏读sitemap条目、接受跨站来源、日期或频率解析错误，或丢失source_url。
+可观察证据及定位方式：两个sitemap条目与三份CSV的site_id和source_url关联。
+客观硬性标准：全部来源归属正确，三个业务字段完整可追溯。
+通过阈值：两项全部满足。
+优先级：高权重项
+所属层级：L3数据获取与输入解析层
+
+3. Robots规则选择与路径裁决
+分值：15分
+标准答案或判定规则：按site_catalog.csv中的user_agent选择精确robots组，没有精确组时选择通配组；Allow与Disallow采用最长路径匹配，长度相同时Allow优先。
+关键字段或路径：robots/news.txt；robots/shop.txt；site_catalog.csv中的user_agent；blocked_urls.csv中的blocked_rule
+容差及来源：user_agent、规则路径与裁决结果无容差，来源为robots文件和站点目录。
+未满足时：混用无关规则组、遗漏通配回退、最长匹配错误、Allow优先级错误，或阻断来源进入队列。
+可观察证据及定位方式：robots规则组、blocked_urls.csv和crawl_queue.csv中的source_url与canonical_url。
+客观硬性标准：每个来源使用正确规则组，阻断与允许集合互斥，命中规则可追溯。
+通过阈值：三项全部满足。
+优先级：Gate项
+所属层级：L6领域计算与专业规则层
+
+4. 规范URL处理
+分值：14分
+标准答案或判定规则：删除策略指定的查询键与前缀、hash和非根路径多余尾斜杠；保留ref、page等业务参数并按键和值稳定排序。
+关键字段或路径：crawl_policy.json中的strip_query_prefixes与strip_query_keys；source_url；canonical_url
+容差及来源：URL解析结果无容差，来源为策略和WHATWG URL语义；查询参数输入顺序不计分。
+未满足时：追踪键残留、业务键误删、hash保留、尾斜杠错误，或等价来源得到不同canonical_url。
+可观察证据及定位方式：sitemap来源与三份CSV中的source_url、canonical_url逐项关联。
+客观硬性标准：全部URL按同一策略规范化，业务参数保留，等价来源归并到同一地址。
+通过阈值：三项全部满足。
+优先级：高权重项
+所属层级：L4数据清洗与标准化层
+
+5. 规范URL归并与代表来源
+分值：13分
+标准答案或判定规则：允许来源按site_id与canonical_url归并；同簇来源依次按score降序、lastmod降序、source_url升序选择代表项，归并必须早于预算截取。
+关键字段或路径：canonical_clusters.csv中的site_id、canonical_url、source_count、chosen_source_url、latest_lastmod；crawl_queue.csv
+容差及来源：复合主键、来源数量和代表地址无容差，来源为规范化后的允许来源；行序不计分。
+未满足时：跨站归并、预算截取后才归并、source_count错误、代表来源错误，或丢失来源追溯。
+可观察证据及定位方式：sitemap来源、归并报告与队列报告按site_id和canonical_url关联。
+客观硬性标准：每个重复簇唯一，来源覆盖完整，代表选择顺序符合策略。
+通过阈值：三项全部满足。
+优先级：高权重项
+所属层级：L5多源关联与字段一致性层
+
+6. 得分排序与逐站预算
+分值：16分
+标准答案或判定规则：score等于changefreq权重与as_of_date对应的新鲜度档位之和；每个站点按score降序、lastmod降序、canonical_url升序排序，截取daily_budget后从1连续设置rank。
+关键字段或路径：crawl_policy.json中的as_of_date、frequency_weight、freshness_weight与tie_breakers；site_catalog.csv中的daily_budget；crawl_queue.csv
+容差及来源：score、预算和rank为整数且无容差，来源为策略、站点目录与代表来源；同分项按后续字段稳定排序。
+未满足时：写死score、日期档位错误、排序方向错误、跨站共享预算、rank断裂，或同一canonical_url重复入队。
+可观察证据及定位方式：策略权重、站点预算与crawl_queue.csv逐站排序结果。
+客观硬性标准：每行得分可复算，每站不超过预算，rank连续且排序稳定。
+通过阈值：三项全部满足。
+优先级：高权重项
+所属层级：L6领域计算与专业规则层
+
+7. 三份CSV的一致性
+分值：10分
+标准答案或判定规则：crawl_queue.csv、blocked_urls.csv与canonical_clusters.csv使用任务规定列序和稳定复合主键，同一URL在阻断、归并和队列报告中的角色没有冲突。
+关键字段或路径：三份CSV的表头；site_id、rank、canonical_url、source_url、chosen_source_url
+容差及来源：必要CSV引号、LF或CRLF可不同；列序、主键、字段类型和值无容差。
+未满足时：表头或列序错误、主键重复、整数不可解析、多列拼入单元格，或同一来源同时阻断和入队。
+可观察证据及定位方式：三份CSV按稳定主键解析后的对应行。
+客观硬性标准：三份CSV均可解析，主键唯一，跨文件URL关系一致。
+通过阈值：三份报告全部满足。
+优先级：普通项
+所属层级：L9跨产物一致性与可追溯层
+
+8. 对账摘要与业务闭合
+分值：8分
+标准答案或判定规则：reconciliation_summary.json从输入和三份CSV汇总站点、sitemap来源、阻断、允许唯一URL、归并、预算和队列数量；relationships记录规则选择、URL清洗、预算与跨报告关系，result只在全部关系成立时为PASS。
+关键字段或路径：reconciliation_summary.json中的result、measures、relationships；三份CSV；site_catalog.csv；crawl_policy.json
+容差及来源：计数为整数且无容差，关系值必须使用布尔类型，来源为当前输入和三份CSV；字段名称允许等义组织。
+未满足时：摘要预填固定统计、字段类型错误、关系结论与报告矛盾，或result与不一致数量冲突。
+可观察证据及定位方式：摘要字段与输入及三份CSV的对应主键、计数和汇总值。
+客观硬性标准：全部统计可复算，全部关系成立，result为PASS且inconsistency_count为0。
+通过阈值：三项全部满足。
+优先级：普通项
+所属层级：L9跨产物一致性与可追溯层

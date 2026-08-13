@@ -1,0 +1,8 @@
+1.读取site_catalog.csv与crawl_policy.json，确认站点、预算、user_agent和URL处理规则。
+2.用Node.js读取两份sitemap，抽取loc、lastmod和changefreq并还原XML实体。
+3.解析robots的User-agent、Allow与Disallow分组，选择精确组或通配组。
+4.对URL路径应用最长匹配规则，把禁止抓取的来源写入blocked_urls.csv。
+5.使用URL与URLSearchParams清理追踪键、hash和多余尾斜杠，保留业务参数。
+6.用Map按site_id和canonical_url归并允许来源，选择代表来源并生成canonical_clusters.csv。
+7.根据策略计算score，逐站排序、截取daily_budget并生成crawl_queue.csv。
+8.从三份CSV编制reconciliation_summary.json，核对阻断、归并、预算和队列关系。

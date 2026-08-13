@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "task_key": "id:10596",
+  "skill": "humanizer-zh",
+  "result": "PASS",
+  "reviewed_scopes": ["任务名称","任务概要","任务prompt","关键动作","评分表","环境依赖","软件步骤","输入材料中的自然语言","Reference中的用户可见文字","关键标准答案工作簿全部自然语言","任务规格工作簿全部自然语言"],
+  "scores": {"直接性":10,"节奏":9,"信任度":9,"真实性":10,"精炼度":9,"total":47},
+  "minimum_total": 45,
+  "notes": ["开头直接说明抓取预算事故、责任角色和下游消费者。","删除互联网与复核式标题、演练数据标签、模板式自证和固定结果宣传。","任务规则均指向随包输入，句式按抓取处理顺序自然展开。"],
+  "reviewed_artifacts_sha256": {
+    "ALE-专家数据作业表.csv":"05e78bb6bdc02bfe0e636e33227b0e5612e4201c9487d6a05690059ee5c073a2",
+    "reference.zip":"8448de215e526e9e756656229ad95cd972e6eb373e296b608f13f5f7bd4f889f",
+    "task_fields.json":"11a578bab5617825fa857a167ce2d2226e69bec166c81dc4ef4c401292a732b9",
+    "任务prompt.txt":"310244514a13e3c5b3eb79e2eef330dc325044338961bfa2ae9578093357cb8d",
+    "任务名称.txt":"ffeb5b980afa0f9e46b0e78ec4aa116de76d524a3a7a9a85e7671e628889650d",
+    "任务概要.txt":"489d4fe069b195d1fbf1b05cc0cb23d9c8da153ae69975a8155c235cac072e79",
+    "任务规格转化.xlsx":"abf31983306466cf4c877022e45cfdb49ad3eb97cd5d86f03487f0dd6f91c94c",
+    "关键动作.txt":"cd03cc673afa9a94d3bdc1356bff7128e68be091dc1e333530dd39e7e116bfe3",
+    "关键标准答案.xlsx":"5cf8851c03271b600eeabdfb155ca76a79c576e477522d466951b0f608298f73",
+    "环境依赖.txt":"67af14949321002b883e23b3f0fca721db66f1635c80f3476dc01b0f33e829c3",
+    "相关专业软件的关键步骤.txt":"6ec98de7f8b655451301d6c7c1d4a16a2347d984ed45b1377ffd8e6c8e34c08a",
+    "评分表.txt":"862cc3c77a25ce008a3c0ba2c4ebabbe0354428b547202d8ef36781043fe4557",
+    "输入数据包.zip":"6c72db0bc91717f039e26300e81ebabbf51e3164e3fbb79f926b65ae725e89f7"
+  },
+  "online_ai_detection_used_as_conclusion": false
+}

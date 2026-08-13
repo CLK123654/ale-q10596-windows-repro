@@ -1,0 +1,9 @@
+商品页的追踪参数和重复地址挤占了抓取预算，NEWS_NET的预览草稿也被排进上一轮队列。搜索平台工程师需要重新整理离线抓取计划，爬虫调度器消费最终队列，SEO运营使用阻断清单和规范URL归并结果处理页面配置。
+
+input_data包含site_catalog.csv、crawl_policy.json、两份robots、两份sitemap、starter、执行入口和README。站点目录给出host、daily_budget与user_agent；策略文件给出追踪参数、新鲜度和抓取频率权重、排序口径与交付路径。处理期间不得访问站点或外部服务。
+
+请在与input_data同级的output/src/build_crawl_plan.mjs完成Node.js脚本，并从input_data执行npm run process。脚本逐站解析sitemap中的loc、lastmod和changefreq，拒绝不属于目录host的来源。robots优先选择与user_agent精确匹配的组，没有精确组时使用通配组；Allow与Disallow按路径最长匹配，长度相同时Allow优先。
+
+规范URL时删除utm_前缀参数、fbclid、gclid和hash，保留ref、page等业务参数并稳定排序，非根路径去掉末尾多余斜杠。允许抓取的来源按site_id与canonical_url归并，以score更高、lastmod更新、source_url字典序更小的顺序选取代表来源。score从crawl_policy.json中的changefreq和新鲜度档位计算。每个站点按score降序、lastmod降序、canonical_url升序截取daily_budget，并从1开始设置rank。
+
+交付output/src/build_crawl_plan.mjs、output/reports/crawl_queue.csv、output/reports/blocked_urls.csv、output/reports/canonical_clusters.csv和output/reports/reconciliation_summary.json。对账摘要记录来源、阻断、归并、预算和队列之间的数量关系。入口每次覆盖四份报告，不得修改input_data；输入合同或业务脚本无效时返回非零状态，并清除未完成报告。
